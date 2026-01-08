@@ -1,0 +1,12 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ms-orders
+  r2dbc:
+    url: r2dbc:h2:mem:///testdb_orders;DB_CLOSE_DELAY=-1
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
