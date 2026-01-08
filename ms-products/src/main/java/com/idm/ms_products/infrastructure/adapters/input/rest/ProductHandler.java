@@ -15,12 +15,22 @@ public class ProductHandler {
 
     private final ProductService productService;
 
+    /**
+     * Obtiene todos los productos
+     * @param request
+     * @return
+     */
     public Mono<ServerResponse> getAllProducts(ServerRequest request) {
         return ServerResponse.ok()
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(productService.getAllProducts(), Product.class);
     }
 
+    /**
+     * Obtiene un producto por su id
+     * @param request
+     * @return
+     */
     public Mono<ServerResponse> getById(ServerRequest request) {
         Long id = Long.valueOf(request.pathVariable("id"));
 
